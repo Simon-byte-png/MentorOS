@@ -1,52 +1,58 @@
 # MentorOS
 
-MentorOS is a long-memory, multi-agent intellectual dialogue system. It explores a quieter form of AI conversation: remembered context, selected cognitive agents, background roundtable discussion, and a final response shaped by a dialogue director.
+English | [简体中文](./README_CN.md)
 
-Current status: working monorepo prototype with a Next.js frontend, mock-first AI pipeline, Supabase-ready auth/database packages, and evaluation fixtures. Real DeepSeek calls are optional and disabled by default.
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.8-blue.svg)](https://www.typescriptlang.org/)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-black.svg)](https://mentoros-three.vercel.app)
 
-## What It Does
+Long-memory multi-agent intellectual dialogue research prototype: select cognitive agents, run a mock-first council pipeline, and surface a quieter study-style reply shaped by a dialogue director.
 
-- Runs a mock-first multi-agent dialogue pipeline.
-- Selects cognitive model agents from a registry.
-- Produces structured council traces, dialogue output, memory candidates, and decision memo candidates.
-- Provides a quiet study-style web interface instead of a dashboard-heavy chat UI.
-- Includes Supabase migrations and repository layers for auth, invite access, conversations, messages, memories, and usage tracking.
-- Includes evals for tone, memory quality, agent differentiation, runtime behavior, safety, and frontend consistency.
+Related: the current interactive product (12 mentors, single chat / manual debate, Express + SSE) lives in sibling repo [`mentoros-app`](https://github.com/Simon-byte-png/mentoros-app). This monorepo is the research / package prototype.
 
-## Tech Stack
+Live demo: https://mentoros-three.vercel.app
 
-- Monorepo: pnpm workspaces + Turborepo
-- Web: Next.js App Router, TypeScript, Tailwind CSS
-- AI runtime: mock provider by default, optional DeepSeek provider
-- Data: Supabase Auth and PostgreSQL schema/repositories
-- Quality: package-level TypeScript checks and evaluation fixtures
+## Quickstart
 
-## Repository Layout
-
-- `apps/web`: Next.js app, chat UI, login/invite flow, API routes
-- `packages/ai`: pipeline orchestration, providers, prompts, streaming helpers
-- `packages/agents`: cognitive model cards, registry, selection policy
-- `packages/db`: Supabase schema, repositories, server/client helpers
-- `packages/evals`: quality evals, rubrics, fixtures
-- `packages/shared`: shared types and constants
-
-## Local Development
+Requires Node.js and [pnpm](https://pnpm.io/) (`packageManager`: `pnpm@9.12.3`):
 
 ```bash
 pnpm install
 pnpm dev
 ```
 
-Open `http://localhost:3000`.
+Open `http://localhost:3000`. Default path is **mock-first** (no real model calls).
 
-The default local path uses mock AI behavior. To enable real model calls, copy `.env.example`, set server-side environment variables, and explicitly opt in:
+To opt into DeepSeek:
 
 ```bash
-ENABLE_REAL_LLM=true
-DEEPSEEK_API_KEY=<your-deepseek-api-key>
+cp .env.example .env
+# ENABLE_REAL_LLM=true
+# DEEPSEEK_API_KEY=<your-deepseek-api-key>
 ```
 
-Do not expose service role keys or model API keys to client components.
+Do not expose service-role keys or model API keys to client components.
+
+## What it does
+
+- Mock-first multi-agent dialogue pipeline with optional DeepSeek provider
+- Cognitive model agents from a registry, plus structured council traces, memory candidates, and decision-memo candidates
+- Quiet study-style Next.js UI (not a dashboard-heavy chat shell)
+- Supabase-ready packages for auth, invite access, conversations, messages, memories, and usage tracking
+- Package-level evals for tone, memory quality, agent differentiation, runtime, safety, and frontend consistency
+
+## Repository layout
+
+| Path | Role |
+| --- | --- |
+| `apps/web` | Next.js app, chat UI, login/invite, API routes |
+| `packages/ai` | Pipeline, providers, prompts, streaming helpers |
+| `packages/agents` | Model cards, registry, selection policy |
+| `packages/db` | Supabase schema, repositories, helpers |
+| `packages/evals` | Quality evals, rubrics, fixtures |
+| `packages/shared` | Shared types and constants |
+
+Monorepo tooling: pnpm workspaces + Turborepo.
 
 ## Checks
 
@@ -58,4 +64,4 @@ pnpm build
 
 ## License
 
-MIT
+MIT. See [LICENSE](./LICENSE).
