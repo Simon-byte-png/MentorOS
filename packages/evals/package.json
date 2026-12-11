@@ -11,9 +11,11 @@
   "scripts": {
     "build": "tsc --noEmit",
     "typecheck": "tsc --noEmit --resolveJsonModule",
-    "lint": "tsc --noEmit --resolveJsonModule"
+    "lint": "tsc --noEmit --resolveJsonModule",
+    "eval": "tsx ./src/cli.ts"
   },
   "devDependencies": {
+    "tsx": "4.19.4",
     "typescript": "^5.8.3"
   }
 }

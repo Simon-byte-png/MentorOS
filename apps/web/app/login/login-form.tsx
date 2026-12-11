@@ -10,17 +10,22 @@ const OAUTH_ERROR_MESSAGE = "第三方登录暂时不可用，请稍后重试。
 
 type OAuthProvider = "google" | "github";
 
-export function LoginForm() {
+type LoginFormProps = {
+  /** When true (local zero-config), disable auth actions that need Supabase. */
+  disabled?: boolean;
+};
+
+export function LoginForm({ disabled = false }: LoginFormProps) {
   const [email, setEmail] = useState("");
   const [emailExpanded, setEmailExpanded] = useState(false);
   const [emailPending, setEmailPending] = useState(false);
   const [oauthPending, setOauthPending] = useState<OAuthProvider | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const busy = emailPending || oauthPending !== null;
+  const busy = disabled || emailPending || oauthPending !== null;
 
   async function handleOAuth(provider: OAuthProvider) {
-    if (busy) {
+    if (busy || disabled) {
       return;
     }
 
@@ -52,7 +57,7 @@ export function LoginForm() {
 
     const trimmedEmail = email.trim();
 
-    if (!trimmedEmail || busy) {
+    if (!trimmedEmail || busy || disabled) {
       return;
     }
 
@@ -108,7 +113,8 @@ export function LoginForm() {
       <div className="border-t border-line pt-5">
         <button
           type="button"
-          className="text-[14px] text-muted transition-colors hover:text-ink"
+          disabled={disabled}
+          className="text-[14px] text-muted transition-colors hover:text-ink disabled:cursor-not-allowed disabled:opacity-60"
           onClick={() => {
             setEmailExpanded((expanded) => !expanded);
             setMessage(null);

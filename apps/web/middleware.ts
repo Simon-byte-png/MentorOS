@@ -28,9 +28,20 @@ export async function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
+  // Public static demos must work with zero config (no Supabase / no dev bypass).
+  if (isPublicDemoRoute(pathname)) {
+    return NextResponse.next();
+  }
+
   if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
     if (isDevBypassAllowed() && pathname.startsWith("/chat")) {
       return NextResponse.next();
+    }
+
+    // Local / preview without Supabase: send /chat to the static demo instead of
+    // a dead-end login form. Production keeps redirecting to /login.
+    if (isLocalZeroConfigDemo() && pathname.startsWith("/chat")) {
+      return redirectTo(request, "/chat/demo");
     }
 
     return pathname === "/login"
@@ -91,7 +102,24 @@ function isAuthRoute(pathname: string): boolean {
   return pathname.startsWith("/chat") || pathname === "/invite" || pathname === "/login";
 }
 
+/** Static mock demos are always public — never require auth or Supabase. */
+function isPublicDemoRoute(pathname: string): boolean {
+  return pathname === "/chat/demo" || pathname.startsWith("/chat/demo/");
+}
+
+/**
+ * Zero-config demo guidance: no Supabase env and not Vercel production.
+ * Does not weaken isDevBypassAllowed() (still false when NODE_ENV/VERCEL_ENV is production).
+ */
+function isLocalZeroConfigDemo(): boolean {
+  return process.env.VERCEL_ENV !== "production" && (!SUPABASE_URL || !SUPABASE_ANON_KEY);
+}
+
 function isProtectedRoute(pathname: string): boolean {
+  if (isPublicDemoRoute(pathname)) {
+    return false;
+  }
+
   return pathname.startsWith("/chat") || pathname === "/invite";
 }
 
@@ -207,7 +235,10 @@ async function getAccessRedirect(
   return data?.access_status === "active" ? "/chat" : "/invite";
 }
 
-function redirectTo(request: NextRequest, pathname: "/login" | "/invite" | "/chat") {
+function redirectTo(
+  request: NextRequest,
+  pathname: "/login" | "/invite" | "/chat" | "/chat/demo",
+) {
   const url = request.nextUrl.clone();
   url.pathname = pathname;
   url.search = "";
@@ -231,7 +262,7 @@ function logAuthDecision(details: {
   verified?: boolean;
   hasUser?: boolean;
   accessRedirect?: "/invite" | "/chat";
-  redirectTo?: "/login" | "/invite" | "/chat";
+  redirectTo?: "/login" | "/invite" | "/chat" | "/chat/demo";
 }) {
   console.info("[auth/middleware]", details);
 }

@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { shouldOfferLocalDemo } from "@/lib/demo-access";
 import { LoginForm } from "./login-form";
 
 type LoginPageProps = {
@@ -9,6 +11,7 @@ type LoginPageProps = {
 export default async function LoginPage({ searchParams }: LoginPageProps) {
   const params = await searchParams;
   const hasAuthError = params?.error === "auth";
+  const showLocalDemo = shouldOfferLocalDemo();
 
   return (
     <main className="min-h-screen bg-paper text-ink">
@@ -29,13 +32,41 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
               输入邮箱后，我们会发送一个登录链接。新邮箱会自动创建账号，首次进入需要邀请码。
             </p>
 
+            {showLocalDemo ? (
+              <div className="mt-8 space-y-4 border border-line bg-white/60 px-5 py-5">
+                <p className="text-[14px] leading-6 text-muted">
+                  本地未配置 Supabase。登录不可用，但可以直接体验静态 mock Demo，无需任何环境变量。
+                </p>
+                <div className="flex flex-col gap-3 sm:flex-row">
+                  <Link
+                    href="/chat/demo"
+                    className="inline-flex h-11 items-center justify-center border border-ink bg-ink px-4 text-[14px] text-white transition-colors hover:bg-transparent hover:text-ink"
+                  >
+                    Try Mock Demo (/chat/demo)
+                  </Link>
+                  <Link
+                    href="/memo/demo"
+                    className="inline-flex h-11 items-center justify-center border border-line bg-transparent px-4 text-[14px] text-ink transition-colors hover:border-ink"
+                  >
+                    Memory Demo (/memo/demo)
+                  </Link>
+                </div>
+              </div>
+            ) : null}
+
             {hasAuthError ? (
               <p className="mt-8 border-t border-line pt-5 text-[14px] leading-6 text-muted">
                 登录验证失败或已经失效，请重新选择一种登录方式。
               </p>
             ) : null}
 
-            <LoginForm />
+            {showLocalDemo ? (
+              <p className="mt-8 text-[13px] leading-6 text-muted">
+                配置 `NEXT_PUBLIC_SUPABASE_URL` 与 `NEXT_PUBLIC_SUPABASE_ANON_KEY` 后即可使用下方登录。
+              </p>
+            ) : null}
+
+            <LoginForm disabled={showLocalDemo} />
           </div>
         </section>
       </div>

@@ -14,6 +14,14 @@ This package does not call OpenAI, run real model generations, connect to Supaba
 
 This stage intentionally does not install Vitest, does not modify root dependencies, and does not touch `pnpm-lock.yaml`. Window E is limited to `packages/evals/**`, so the current implementation stays dependency-free and uses pure TypeScript functions that can be checked by `tsc`.
 
+## Quick CLI
+
+From the monorepo root (offline, fixture-only, no API keys):
+
+```bash
+pnpm eval
+```
+
 ## How To Use Pure Eval Functions
 
 ```ts

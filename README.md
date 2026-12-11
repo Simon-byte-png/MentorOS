@@ -12,21 +12,41 @@ Related: the current interactive product (12 mentors, single chat / manual debat
 
 Live demo: https://mentoros-three.vercel.app
 
-## Quickstart
+## Quickstart (zero config)
 
-Requires Node.js and [pnpm](https://pnpm.io/) (`packageManager`: `pnpm@9.12.3`):
+Requires Node.js 22+ and [pnpm](https://pnpm.io/) (`packageManager`: `pnpm@9.12.3`):
 
 ```bash
 pnpm install
 pnpm dev
 ```
 
-Open `http://localhost:3000`. Default path is **mock-first** (no real model calls).
+Open `http://localhost:3000`.
 
-To opt into DeepSeek:
+**No Supabase / no API keys needed for the local static demos:**
+
+- Home (`/`) redirects to `/chat/demo` when Supabase env is unset (non-production only).
+- Or open directly:
+  - Mock multi-agent dialogue preview: `http://localhost:3000/chat/demo`
+  - Decision memo / memory preview: `http://localhost:3000/memo/demo`
+- `/login` also shows one-click links to those demos when Supabase is not configured.
+
+Default path is **mock-first** (no real model calls). Production auth / invite gates are unchanged when Supabase is configured on Vercel.
+
+### Run offline evals
+
+```bash
+pnpm eval
+```
+
+Runs the fixture-only `@mentoros/evals` suite and prints pass/fail scores. No DeepSeek key required.
+
+### Optional: real auth + DeepSeek
 
 ```bash
 cp .env.example .env
+# NEXT_PUBLIC_SUPABASE_URL=...
+# NEXT_PUBLIC_SUPABASE_ANON_KEY=...
 # ENABLE_REAL_LLM=true
 # DEEPSEEK_API_KEY=<your-deepseek-api-key>
 ```
@@ -59,8 +79,11 @@ Monorepo tooling: pnpm workspaces + Turborepo.
 ```bash
 pnpm lint
 pnpm typecheck
+pnpm eval
 pnpm build
 ```
+
+CI runs `pnpm typecheck` and `pnpm eval` on push / PR (see `.github/workflows/ci.yml`).
 
 ## License
 

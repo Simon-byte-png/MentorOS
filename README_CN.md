@@ -12,21 +12,41 @@
 
 在线演示：https://mentoros-three.vercel.app
 
-## Quickstart
+## Quickstart（零配置）
 
-需要 Node.js 与 [pnpm](https://pnpm.io/)（`packageManager`: `pnpm@9.12.3`）：
+需要 Node.js 22+ 与 [pnpm](https://pnpm.io/)（`packageManager`: `pnpm@9.12.3`）：
 
 ```bash
 pnpm install
 pnpm dev
 ```
 
-打开 `http://localhost:3000`。本地默认是 **mock-first**，不会打真实模型。
+打开 `http://localhost:3000`。
 
-启用 DeepSeek：
+**不需要 Supabase / API key 即可体验本地静态 Demo：**
+
+- 未配置 Supabase 时（且非 production），首页 `/` 会跳到 `/chat/demo`
+- 也可直接打开：
+  - 多智能体对话预览：`http://localhost:3000/chat/demo`
+  - 决策备忘录 / 记忆预览：`http://localhost:3000/memo/demo`
+- 未配置 Supabase 时，`/login` 也会给出上述 Demo 的一键入口
+
+本地默认是 **mock-first**，不会打真实模型。Vercel 上配置了 Supabase 时，原有登录 / 邀请门禁不变。
+
+### 跑离线评测
+
+```bash
+pnpm eval
+```
+
+运行基于 fixtures 的 `@mentoros/evals` 套件并打印分数。不需要 DeepSeek key。
+
+### 可选：真实登录 + DeepSeek
 
 ```bash
 cp .env.example .env
+# NEXT_PUBLIC_SUPABASE_URL=...
+# NEXT_PUBLIC_SUPABASE_ANON_KEY=...
 # ENABLE_REAL_LLM=true
 # DEEPSEEK_API_KEY=<your-deepseek-api-key>
 ```
@@ -59,8 +79,11 @@ cp .env.example .env
 ```bash
 pnpm lint
 pnpm typecheck
+pnpm eval
 pnpm build
 ```
+
+CI 会在 push / PR 上跑 `pnpm typecheck` 与 `pnpm eval`（见 `.github/workflows/ci.yml`）。
 
 ## License
 
