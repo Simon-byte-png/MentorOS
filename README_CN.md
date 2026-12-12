@@ -12,6 +12,10 @@
 
 在线演示：https://mentoros-three.vercel.app
 
+![MentorOS 离线评测套件实测](./docs/assets/preview-eval.png)
+
+![MentorOS 圆桌对话演示界面](./docs/assets/preview-demo.png)
+
 ## Quickstart（零配置）
 
 需要 Node.js 22+ 与 [pnpm](https://pnpm.io/)（`packageManager`: `pnpm@9.12.3`）：

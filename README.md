@@ -12,6 +12,10 @@ Related: the current interactive product (12 mentors, single chat / manual debat
 
 Live demo: https://mentoros-three.vercel.app
 
+![MentorOS Offline Eval Harness](./docs/assets/preview-eval.png)
+
+![MentorOS Quiet Study Demo UI](./docs/assets/preview-demo.png)
+
 ## Quickstart (zero config)
 
 Requires Node.js 22+ and [pnpm](https://pnpm.io/) (`packageManager`: `pnpm@9.12.3`):
